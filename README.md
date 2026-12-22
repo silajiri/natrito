@@ -61,3 +61,8 @@ Na hosting se nahrává vše kromě `assets/`, `tools/` a `README.md`.
 Web běží na GitHub Pages na doméně www.natrito.cz (soubor `CNAME`, nemazat). Po odeslání do větve `main` se sám zveřejní.
 Složky `home/`, `o-nas/`, `sruby/`, `ostatni/`, `media/`, `news/`, `rss/` a `sitemap/` obsahují jen přesměrování ze starého webu.
 Staré stránky fotek (`/album/...`) přesměrovává `404.html` pomocí `js/404.js`.
+
+## Nahlášení změn vyhledávačům
+
+Po zveřejnění větší změny spusťte `python tools/indexnow.py` (Bing, Seznam). Google čte `sitemap.xml` přes Search Console.
+Soubor s klíčem `<32 znaků>.txt` v kořeni webu nemazat.
