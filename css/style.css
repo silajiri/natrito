@@ -31,7 +31,7 @@
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
   --section-y: clamp(64px, 9vw, 120px);
-  --header-h: 72px;
+  --header-h: 92px;
   --c-green: #00843a;
   --c-yellow: #ffe13f;
   --c-red: #cb3b34;
@@ -96,7 +96,7 @@ mark { background: #fff3a0; color: #000; padding: 0 .25em; border-radius: 3px; }
 .site-header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 20px rgba(0, 0, 0, .05); }
 .site-header__inner { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); margin-right: auto; }
-.brand__logo { width: 120px; height: auto; }
+.brand__logo { width: 200px; height: auto; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; padding-left: 12px; border-left: 1px solid var(--line); }
 .brand__name { font: var(--head-weight) 1.25rem/1.1 var(--font-head); }
 .brand__tag { font-size: .75rem; color: var(--muted); }
@@ -109,7 +109,9 @@ mark { background: #fff3a0; color: #000; padding: 0 .25em; border-radius: 3px; }
 .site-nav__phone::before { content: "☎ "; }
 .nav-toggle { display: none; }
 
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
+  :root { --header-h: 80px; }
+  .brand__logo { width: 170px; }
   .brand__text { display: none; }
   .nav-toggle {
     display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
@@ -418,3 +420,9 @@ mark { background: #fff3a0; color: #000; padding: 0 .25em; border-radius: 3px; }
 .partner:hover { transform: translateY(-3px); color: var(--accent); }
 .partner strong { font: 600 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--font-head); }
 .partner span { color: var(--muted); }
+
+/* Recenze na Googlu */
+.reviews { background: var(--surface); padding: clamp(48px, 6vw, 80px) 0; }
+.reviews__inner { display: grid; grid-template-columns: 1.6fr auto; gap: 28px clamp(32px, 6vw, 80px); align-items: center; }
+.reviews__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 860px) { .reviews__inner { grid-template-columns: 1fr; } }
