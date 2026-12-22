@@ -97,7 +97,7 @@ CACHE = json.loads(CACHE_FILE.read_text(encoding="utf-8")) if CACHE_FILE.exists(
 
 
 def norm_photos(p):
-    """Fotka může být řetězec (cesta) nebo {"src": cesta, "stage": "pred|behem|po"}."""
+    """Fotka může být řetězec (cesta) nebo {"src": cesta, "stage": "pred|behem|po", "note": vlastní popisek fáze}."""
     return [x if isinstance(x, dict) else {"src": x} for x in p["photos"]]
 
 
@@ -119,7 +119,8 @@ def process_project(p):
             tsize = save_thumb(im, th)
             CACHE[key] = sig
             print(f"  {rel} -> {key}")
-        outs.append({"big": key, "th": th.relative_to(ROOT).as_posix(), "tsize": tsize, "stage": ph.get("stage")})
+        outs.append({"big": key, "th": th.relative_to(ROOT).as_posix(), "tsize": tsize, "stage": ph.get("stage"),
+                     "note": ph.get("note")})
     return outs
 
 
@@ -134,13 +135,14 @@ def card_html(p, outs, place_first=False):
     caption = " – ".join(x for x in [title, place] if x)
     n = len(outs)
     # titulní fotka = první „po“ (jinak první); malý náhled v rohu = první „před“
-    cover = next((i for i, o in enumerate(outs) if o["stage"] == "po"), 0)
+    # (když „po“ ještě není, použije se fotka z průběhu prací)
+    cover = next((i for st in ("po", "behem") for i, o in enumerate(outs) if o["stage"] == st), 0)
     before = next((i for i, o in enumerate(outs) if o["stage"] == "pred"), None)
     has_story = before is not None
 
     def attrs(i):
         o = outs[i]
-        stage = STAGES.get(o["stage"])
+        stage = o.get("note") or STAGES.get(o["stage"])
         cap = caption + (f" – {stage}" if stage else (f" – {p['desc']}" if p.get("desc") else ""))
         cap += f" ({i + 1}/{n})" if n > 1 else ""
         return f'href="{o["big"]}" data-lightbox="{p["id"]}" data-i="{i}" data-caption="{e(cap)}"'

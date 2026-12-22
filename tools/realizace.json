@@ -3,6 +3,71 @@
   "sections": {
     "realizace": [
       {
+        "id": "2026-09-tmeleni-roubenky",
+        "title": "Tmelení a nátěr roubenky",
+        "place": "",
+        "desc": "Spáry mezi trámy vyplněné světlým tmelem a nový tmavý nátěr stěn.",
+        "date": "2026-09",
+        "photos": [
+          {
+            "src": "assets/mess/nove/20260829_153014.jpg",
+            "stage": "pred"
+          },
+          {
+            "src": "assets/mess/nove/20260829_154249.jpg",
+            "stage": "pred",
+            "note": "spáry před tmelením"
+          },
+          {
+            "src": "assets/mess/nove/20260829_154444.jpg",
+            "stage": "pred",
+            "note": "detail spár před tmelením"
+          },
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0000.jpg",
+            "stage": "behem",
+            "note": "během tmelení"
+          },
+          {
+            "src": "assets/mess/nove/20260924_161652.jpg",
+            "stage": "po",
+            "note": "hotovo"
+          },
+          {
+            "src": "assets/mess/nove/20260924_161727.jpg",
+            "stage": "po",
+            "note": "hotovo"
+          },
+          {
+            "src": "assets/mess/nove/20260924_161705.jpg",
+            "stage": "po",
+            "note": "hotovo"
+          }
+        ]
+      },
+      {
+        "id": "roubenka-tmavy-odstin-bile-spary",
+        "title": "Roubenka s bílými spárami",
+        "place": "",
+        "desc": "Tmelení spár a tmavý nátěr, na kterém vynikne kresba roubení.",
+        "photos": [
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0016.jpg",
+            "stage": "pred"
+          },
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0017.jpg",
+            "stage": "behem",
+            "note": "během prací"
+          },
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0018.jpg",
+            "stage": "po",
+            "note": "hotovo"
+          }
+        ]
+      },
+      {
         "id": "2024-09-renovace-srubu-prirodni-odstin",
         "title": "Renovace srubu – přírodní odstín",
         "place": "",
@@ -206,7 +271,8 @@
           "assets/mess/Loučná pod Klínovcem 020.jpg",
           "assets/mess/Loučná pod Klínovcem 003.jpg",
           "assets/mess/Loučná pod Klínovcem 005.jpg",
-          "assets/mess/Loučná pod Klínovcem 022.jpg"
+          "assets/mess/Loučná pod Klínovcem 022.jpg",
+          "assets/mess/nove/Loučná pod Klínovcem 018.jpg"
         ]
       },
       {
@@ -300,7 +366,8 @@
         "desc": "Venkovní nátěr",
         "photos": [
           "assets/mess/Kosice 005.jpg",
-          "assets/mess/Kosice 010.jpg"
+          "assets/mess/Kosice 010.jpg",
+          "assets/mess/nove/Kosice 009.jpg"
         ]
       },
       {
@@ -366,6 +433,65 @@
       }
     ],
     "ostatni": [
+      {
+        "id": "ostatni-vyloha-obchodu",
+        "title": "Výloha a vstup do obchodu",
+        "place": "",
+        "desc": "Renovace nátěru dřevěných oken a dveří",
+        "photos": [
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0005.jpg",
+            "stage": "pred"
+          },
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0007.jpg",
+            "stage": "behem",
+            "note": "během renovace"
+          }
+        ]
+      },
+      {
+        "id": "ostatni-ocelova-konstrukce-strecha",
+        "title": "Nátěr ocelové konstrukce a střechy",
+        "place": "",
+        "desc": "Zkorodovaná konstrukce s plechovou střechou před nátěrem a po něm",
+        "photos": [
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0013.jpg",
+            "stage": "pred"
+          },
+          {
+            "src": "assets/mess/nove/IMG-20261222-WA0014.jpg",
+            "stage": "po"
+          }
+        ]
+      },
+      {
+        "id": "ostatni-konstrukce-haly",
+        "title": "Nátěr konstrukce haly",
+        "place": "",
+        "desc": "Modrý nátěr nosné ocelové konstrukce",
+        "photos": [
+          "assets/mess/nove/Orsil 007.jpg"
+        ]
+      },
+      {
+        "id": "ostatni-konstrukce-skladu",
+        "title": "Nátěr konstrukce skladové haly",
+        "place": "",
+        "desc": "Zelený nátěr příhradové ocelové konstrukce",
+        "photos": [
+          "assets/mess/nove/práce 007.jpg"
+        ],
+        "crop": {
+          "assets/mess/nove/práce 007.jpg": [
+            0,
+            0,
+            0,
+            14
+          ]
+        }
+      },
       {
         "id": "ostatni-kolowratsky-zamek",
         "title": "Malby interiérů",
@@ -643,32 +769,6 @@
       ]
     },
     {
-      "src": "assets/images/20240226_150834.jpg",
-      "out": "img/proces/opravy-1",
-      "widths": [
-        1200
-      ],
-      "crop": [
-        20,
-        5,
-        28,
-        35
-      ]
-    },
-    {
-      "src": "assets/images/IMG-20240331-WA0006(1).jpg",
-      "out": "img/proces/opravy-2",
-      "widths": [
-        1200
-      ],
-      "crop": [
-        0,
-        28,
-        8,
-        32
-      ]
-    },
-    {
       "src": "assets/images/IMG-20230701-WA0013.jpg",
       "out": "img/proces/nater-1",
       "widths": [
@@ -718,6 +818,46 @@
         28,
         25,
         24
+      ]
+    },
+    {
+      "src": "assets/mess/nove/IMG-20261222-WA0000.jpg",
+      "out": "img/proces/tmeleni-1",
+      "widths": [
+        1200
+      ]
+    },
+    {
+      "src": "assets/mess/nove/20260829_154444.jpg",
+      "out": "img/proces/tmeleni-2",
+      "widths": [
+        1200
+      ]
+    },
+    {
+      "src": "assets/mess/nove/20260924_161652.jpg",
+      "out": "img/proces/tmeleni-3",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        5,
+        30,
+        12,
+        8
+      ]
+    },
+    {
+      "src": "assets/mess/nove/IMG-20261222-WA0018.jpg",
+      "out": "img/proces/tmeleni-4",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        8,
+        48,
+        14,
+        8
       ]
     }
   ]

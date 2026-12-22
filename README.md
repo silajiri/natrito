@@ -24,7 +24,7 @@ assets/               originály (NEJSOU v gitu)
 
 1. Nahrajte originální fotky do `assets/images/`.
 2. Do `tools/realizace.json` přidejte položku do sekce `realizace` (nejnovější nahoru):
-   Fotky řaďte tak, jak šly práce za sebou; u renovací lze uvést fázi `"stage": "pred" | "behem" | "po"`.
+   Fotky řaďte tak, jak šly práce za sebou; u renovací lze uvést fázi `"stage": "pred" | "behem" | "po"` a případně vlastní popisek `"note": "během tmelení"`.
    ```json
    { "id": "2025-06-srub-hrabova", "title": "Srub v ořechovém odstínu", "place": "Hrabová",
      "desc": "Broušení a nátěr Remmers", "date": "2025-06",
