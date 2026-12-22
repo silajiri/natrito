@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /tools/
+
+Sitemap: https://www.natrito.cz/sitemap.xml
