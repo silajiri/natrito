@@ -570,20 +570,6 @@
       ]
     },
     {
-      "src": "assets/images/IMG-20240330-WA0005(1).jpg",
-      "out": "img/proces/brouseni",
-      "widths": [
-        800
-      ]
-    },
-    {
-      "src": "assets/images/IMG-20240428-WA0003.jpg",
-      "out": "img/proces/hotovo",
-      "widths": [
-        800
-      ]
-    },
-    {
       "src": "assets/images/20240226_150801.jpg",
       "out": "img/proces/pribeh-1-puvodni",
       "widths": [
@@ -605,10 +591,133 @@
       ]
     },
     {
-      "src": "assets/images/IMG-20240331-WA0010.jpg",
-      "out": "img/proces/opravy",
+      "src": "assets/images/IMG-20240330-WA0005(1).jpg",
+      "out": "img/proces/brouseni-1",
       "widths": [
-        800
+        1200
+      ],
+      "crop": [
+        0,
+        30,
+        0,
+        18
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20240330-WA0004.jpg",
+      "out": "img/proces/brouseni-2",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        0,
+        22,
+        0,
+        22
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20240330-WA0003.jpg",
+      "out": "img/proces/brouseni-3",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        5,
+        33,
+        5,
+        8
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20220424-WA0001.jpg",
+      "out": "img/proces/brouseni-4",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        0,
+        20,
+        0,
+        18
+      ]
+    },
+    {
+      "src": "assets/images/20240226_150834.jpg",
+      "out": "img/proces/opravy-1",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        20,
+        5,
+        28,
+        35
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20240331-WA0006(1).jpg",
+      "out": "img/proces/opravy-2",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        0,
+        28,
+        8,
+        32
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20230701-WA0013.jpg",
+      "out": "img/proces/nater-1",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        0,
+        30,
+        0,
+        14
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20230701-WA0009.jpg",
+      "out": "img/proces/nater-2",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        0,
+        20,
+        0,
+        24
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20240428-WA0005.jpg",
+      "out": "img/proces/nater-3",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        0,
+        28,
+        0,
+        20
+      ]
+    },
+    {
+      "src": "assets/images/IMG-20240428-WA0007.jpg",
+      "out": "img/proces/nater-4",
+      "widths": [
+        1200
+      ],
+      "crop": [
+        0,
+        28,
+        25,
+        24
       ]
     }
   ]

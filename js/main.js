@@ -134,18 +134,10 @@
         });
         new Logo().addTo(map);
 
-        var bounds = [];
-        mista.forEach(function (m) {
-          var ll = [m.lat, m.lon];
-          bounds.push(ll);
-          var url = 'https://mapy.cz/zakladni?q=' + encodeURIComponent(m.obec) + '&x=' + m.lon + '&y=' + m.lat + '&z=12';
-          L.circleMarker(ll, {
-            radius: m.sidlo ? 9 : 7, weight: 2, color: '#fff',
-            fillColor: m.sidlo ? '#3b2a1e' : '#9a4c1a', fillOpacity: 1
-          }).addTo(map)
-            .bindTooltip(m.obec + (m.sidlo ? ' – sídlo firmy' : ''), { direction: 'top', offset: [0, -6] })
-            .bindPopup('<strong>' + m.obec + '</strong>' + (m.sidlo ? '<br>sídlo firmy' : '') +
-              '<br><a href="' + url + '" target="_blank" rel="noopener">Otevřít na Mapy.cz</a>');
+        // jen tečky, bez názvů obcí
+        var bounds = mista;
+        mista.forEach(function (ll) {
+          L.circleMarker(ll, { radius: 7, weight: 2, color: '#fff', fillColor: '#9a4c1a', fillOpacity: 1, interactive: false }).addTo(map);
         });
         // velikost mapy se ustálí až po zobrazení kontejneru
         requestAnimationFrame(function () {

@@ -16,7 +16,6 @@ import html
 import json
 import re
 import sys
-import urllib.parse
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -173,26 +172,9 @@ def card_html(p, outs, place_first=False):
     )
 
 
-def cz_key(text):
-    """Řazení podle české abecedy (č za c, ř za r, š za s, ž za z, ch za h)."""
-    t = text.lower()
-    letters = ["a", "b", "c", "č", "d", "e", "f", "g", "h", "ch", "i", "j", "k", "l", "m", "n", "o", "p", "q",
-               "r", "ř", "s", "š", "t", "u", "v", "w", "x", "y", "z", "ž"]
-    base = str.maketrans("áďéěíňóťúůý", "adeeinotuuy")
-    key, i = [], 0
-    while i < len(t):
-        if t.startswith("ch", i):
-            key.append(letters.index("ch")); i += 2; continue
-        c = t[i]
-        c2 = c if c in letters else c.translate(base)
-        key.append(letters.index(c2) if c2 in letters else 100 + ord(c2))
-        i += 1
-    return key
-
-
 def map_html():
-    """Mapa ČR s obcemi, kde jsme pracovali (inline SVG, bez externích skriptů).
-    Každá obec odkazuje na Mapy.cz. Data: tools/mista.json a tools/cz-hranice.json."""
+    """Mapa ČR s tečkami v obcích, kde jsme pracovali (inline SVG, bez popisků a externích skriptů).
+    Data: tools/mista.json a tools/cz-hranice.json."""
     import math
     mista = json.loads((ROOT / "tools" / "mista.json").read_text(encoding="utf-8"))["mista"]
     border = json.loads((ROOT / "tools" / "cz-hranice.json").read_text(encoding="utf-8"))["body"]
@@ -206,30 +188,14 @@ def map_html():
     w = max(p[0] for p in pts) + 6
     h = max(p[1] for p in pts) + 6
     d = "M" + " L".join(f"{x},{y}" for x, y in pts) + " Z"
-    e = html.escape
-    marks = []
-    for m in sorted(mista, key=lambda m: m.get("sidlo", False)):   # sídlo kreslit nakonec (navrch)
-        x, y = xy(m["lon"], m["lat"])
-        url = f"https://mapy.cz/zakladni?q={urllib.parse.quote(m['obec'])}&x={m['lon']}&y={m['lat']}&z=12"
-        anchor = "end" if x > w * 0.8 else "start"
-        tx = x - 7 if anchor == "end" else x + 7
-        label = m["obec"] + (" – sídlo firmy" if m.get("sidlo") else "")
-        cls = "map__pt map__pt--home" if m.get("sidlo") else "map__pt"
-        marks.append(
-            f'<a class="{cls}" href="{url}" target="_blank" rel="noopener" aria-label="{e(label)} na Mapy.cz">'
-            f'<circle cx="{x}" cy="{y}" r="{6 if m.get("sidlo") else 4.2}"/>'
-            f'<text x="{tx}" y="{y + 4}" text-anchor="{anchor}">{e(label)}</text></a>')
+    pts_xy = [xy(m["lon"], m["lat"]) for m in mista]
+    marks = "".join(f'<circle class="map__pt" cx="{x}" cy="{y}" r="4.8"/>' for x, y in pts_xy)
     svg = (f'<svg class="map__svg" viewBox="-6 -6 {w + 6:.0f} {h + 6:.0f}" role="img" aria-labelledby="map-title">'
-           f'<title id="map-title">Mapa České republiky s obcemi, kde jsme pracovali</title>'
-           f'<path class="map__land" d="{d}"/>' + "".join(marks) + "</svg>")
-    items = "".join(
-        f'<li><a href="https://mapy.cz/zakladni?q={urllib.parse.quote(m["obec"])}&x={m["lon"]}&y={m["lat"]}&z=12" '
-        f'target="_blank" rel="noopener">{e(m["obec"])}</a></li>' for m in sorted(mista, key=lambda m: cz_key(m["obec"])))
-    # data pro interaktivní mapu Mapy.com (načítá se až po kliknutí, viz js/main.js)
-    data = json.dumps([{"obec": m["obec"], "lat": m["lat"], "lon": m["lon"], "sidlo": bool(m.get("sidlo"))}
-                       for m in sorted(mista, key=lambda m: cz_key(m["obec"]))], ensure_ascii=False)
-    return (svg + f'\n<ul class="map__list">{items}</ul>'
-            + f'\n<script type="application/json" id="mista-data">{data}</script>')
+           f'<title id="map-title">Mapa České republiky s vyznačenými místy, kde jsme pracovali</title>'
+           f'<path class="map__land" d="{d}"/>{marks}</svg>')
+    # body pro interaktivní mapu Mapy.com (načítá se až po kliknutí, viz js/main.js) – záměrně bez názvů obcí
+    data = json.dumps([[m["lat"], m["lon"]] for m in mista])
+    return svg + f'\n<script type="application/json" id="mista-data">{data}</script>'
 
 
 def cleanup(used):

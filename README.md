@@ -38,6 +38,12 @@ assets/               originály (NEJSOU v gitu)
 
 Do `tools/mista.json` přidejte `{ "obec": "Název", "lat": 50.123, "lon": 15.456 }`
 (souřadnice středu obce, např. z Mapy.cz) a spusťte `python tools/build.py`.
+Na webu se zobrazí jen tečka, název obce slouží pouze pro přehled v souboru.
+
+## Fotky u kroků postupu
+
+Výřezy pro `img/proces/` jsou v `tools/realizace.json` v sekci `extra` (`crop` = ořez v % vlevo, nahoře, vpravo, dole).
+Po změně ořezu spusťte `python tools/build.py --force`.
 
 ## Lokální náhled
 
